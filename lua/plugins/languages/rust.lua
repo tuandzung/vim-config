@@ -1,4 +1,7 @@
 local language = require('config.languages').rust
+-- Share rust-analyzer with omp through `lsp-share`, see `plugins.utils.lspmux`
+local launcher = vim.fn.expand('~/.local/bin/lsp-share')
+local shared = vim.fn.executable(launcher) == 1
 
 return {
   {
@@ -16,6 +19,10 @@ return {
     ft = language.filetypes,
     opts = {
       server = {
+        -- Always set: without it rustaceanvim connects to any running lspmux
+        -- on a TCP port
+        cmd = shared and { launcher, 'rust-analyzer' } or { 'rust-analyzer' },
+        flags = shared and { allow_incremental_sync = false } or nil,
         on_attach = function(_, bufnr)
           vim.keymap.set(
             'n',

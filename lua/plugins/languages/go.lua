@@ -7,6 +7,8 @@ return {
     opts = {
       servers = {
         gopls = {
+          -- One daemon shared with other clients, such as omp
+          cmd = { 'gopls', '-remote=auto' },
           settings = {
             gopls = {
               gofumpt = true,
