@@ -180,6 +180,13 @@ return {
     },
     formatters = { 'kcl' },
   },
+  kotlin = {
+    filetypes = { 'kotlin' },
+    parsers = { 'kotlin' },
+    lsp_servers = { 'kotlin_lsp' },
+    linters = { 'ktlint' },
+    formatters = { 'ktfmt' },
+  },
   latex = {
     filetypes = { 'tex' },
     parsers = { 'latex' },

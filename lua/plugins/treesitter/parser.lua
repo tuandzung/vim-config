@@ -20,6 +20,7 @@ local enabled_languages = {
   'helm',
   'kdl',
   'kcl',
+  'kotlin',
   'rust',
   'rego',
 }

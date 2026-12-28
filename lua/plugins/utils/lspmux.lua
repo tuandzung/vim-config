@@ -3,7 +3,9 @@
 local launcher = vim.fn.expand('~/.local/bin/lsp-share')
 if vim.fn.executable(launcher) ~= 1 then return {} end
 
--- yamlls, jsonls and vale_ls stay unshared: their settings differ from omp's
+-- yamlls, jsonls, vale_ls and kotlin_lsp stay unshared: their settings differ
+-- from omp's (kotlin.nvim runs kotlin_lsp with per-project --system-path and
+-- JetBrains client capabilities)
 local shared = {
   'bashls',
   'clangd',
